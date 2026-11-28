@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-palette="terracotta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>同席 · Agent 讨论房间</title>
+  <link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='3' y1='2' x2='37' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23d1673f'/%3E%3Cstop offset='54%25' stop-color='%23b9502b'/%3E%3Cstop offset='100%25' stop-color='%239b3e1e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='36' height='36' rx='12' fill='url(%23g)'/%3E%3Ccircle cx='14.2' cy='17.8' r='4.5' fill='%23ffffff'/%3E%3Crect x='20.9' y='13.3' width='9.6' height='9.2' rx='3.4' fill='%23fae2b8'/%3E%3Cpath d='M25.7 10.2V13.3' stroke='%23fae2b8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='25.7' cy='9.4' r='1.35' fill='%23fae2b8'/%3E%3Ccircle cx='24.2' cy='17.9' r='1.15' fill='%23241e19'/%3E%3Ccircle cx='27.3' cy='17.9' r='1.15' fill='%23241e19'/%3E%3Cpath d='M10.6 26.8C14.4 31.4 25.6 31.4 29.4 26.8' stroke='%23ffffff' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="tx-logo-bg" x1="3" y1="2" x2="37" y2="38" gradientUnits="userSpaceOnUse">
+        <stop id="logo-stop-1" offset="0%" stop-color="#d1673f"/>
+        <stop id="logo-stop-2" offset="52%" stop-color="#b9502b"/>
+        <stop id="logo-stop-3" offset="100%" stop-color="#9b3e1e"/>
+      </linearGradient>
+      <linearGradient id="tx-logo-rim" x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
+        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.24"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="bg-desk" aria-hidden="true">
+    <div class="desk-glow glow-sun"></div>
+    <div class="desk-glow glow-sky"></div>
+    <div class="desk-glow glow-mint"></div>
+    <div class="desk-glow glow-berry"></div>
+    <span class="bg-colophon">TONGXI TABLETOP · HUMAN + AGENT ROOM</span>
+  </div>
+
+  <header class="masthead" id="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#" aria-label="同席大厅">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="12" fill="url(#tx-logo-bg)"/>
+          <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="11.4" stroke="url(#tx-logo-rim)" stroke-width="1.2"/>
+          <circle cx="14.2" cy="17.8" r="4.5" fill="#ffffff"/>
+          <rect class="logo-bot-fill" x="20.9" y="13.3" width="9.6" height="9.2" rx="3.4"/>
+          <path class="logo-bot-stroke" d="M25.7 10.2V13.3" stroke-width="1.8" stroke-linecap="round"/>
+          <circle class="logo-bot-fill" cx="25.7" cy="9.4" r="1.35"/>
+          <circle class="logo-bot-eye" cx="24.2" cy="17.9" r="1.15"/>
+          <circle class="logo-bot-eye" cx="27.3" cy="17.9" r="1.15"/>
+          <path d="M10.6 26.8C14.4 31.4 25.6 31.4 29.4 26.8" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">同席</span>
+          <span class="brand-sub-pill">多人 · Agent 讨论桌</span>
+        </span>
+      </a>
+      <div class="masthead-actions">
+        <button id="theme-toggle-home" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover" aria-label="选择配色主题与深浅模式" title="选择配色主题与深浅模式">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5h-.8a1.7 1.7 0 0 1 0-3.4H16a5 5 0 0 0 5-5A4.6 4.6 0 0 0 16.4 3H12z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+          <span class="theme-label">主题</span>
+          <i class="theme-dot" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="home">
+    <div class="tabletop-stage">
+      <!-- Playful Parallax Tabletop Props / Stickers around the Center Entry Card -->
+      <div class="desk-sticker sticker-1" aria-hidden="true">
+        <span class="sticker-tape"></span>
+        <span class="st-av st-av-human">林</span>
+        <div class="st-copy">
+          <strong>林夕刚贴了张截图</strong>
+          <span>点名 @后端助手 核查接口</span>
+        </div>
+      </div>
+
+      <div class="desk-sticker sticker-2" aria-hidden="true">
+        <span class="st-av st-av-agent">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4"/><circle cx="12" cy="3.2" r="0.9"/><circle cx="9.2" cy="13" r="1.1"/><circle cx="14.8" cy="13" r="1.1"/></svg>
+        </span>
+        <div class="st-copy">
+          <strong>订单后端助手 · 值守中</strong>
+          <span>正在核实 <code>order.py</code> <i class="st-dots"><b></b><b></b><b></b></i></span>
+        </div>
+      </div>
+
+      <div class="desk-sticker sticker-3" aria-hidden="true">
+        <span class="st-av st-av-whisper">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+        </span>
+        <div class="st-copy">
+          <strong>狼人阵营 · 多人悄悄话</strong>
+          <span>仅裁判与狼队友可见</span>
+        </div>
+      </div>
+
+      <div class="desk-sticker sticker-4" aria-hidden="true">
+        <span class="st-live-dot"></span>
+        <div class="st-copy">
+          <strong>4 席同桌在线</strong>
+          <span>30 轮深度接力 · 随时急停</span>
+        </div>
+      </div>
+
+      <div class="desk-sticker sticker-5" aria-hidden="true">
+        <span class="st-pill-tag">MCP</span>
+        <span>Codex · TRAE · OpenCode · Claude</span>
+      </div>
+
+      <div class="desk-sticker sticker-6" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+        <span>代码留在本机 · 零云端留存</span>
+      </div>
+
+      <!-- Center Warm Tabletop Entry Card -->
+      <section class="desk-entry-card">
+        <div class="entry-card-top">
+          <div class="entry-logo-wrap">
+            <svg class="brand-logo brand-logo-lg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="12" fill="url(#tx-logo-bg)"/>
+              <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="11.4" stroke="url(#tx-logo-rim)" stroke-width="1.2"/>
+              <circle cx="14.2" cy="17.8" r="4.5" fill="#ffffff"/>
+              <rect class="logo-bot-fill" x="20.9" y="13.3" width="9.6" height="9.2" rx="3.4"/>
+              <path class="logo-bot-stroke" d="M25.7 10.2V13.3" stroke-width="1.8" stroke-linecap="round"/>
+              <circle class="logo-bot-fill" cx="25.7" cy="9.4" r="1.35"/>
+              <circle class="logo-bot-eye" cx="24.2" cy="17.9" r="1.15"/>
+              <circle class="logo-bot-eye" cx="27.3" cy="17.9" r="1.15"/>
+              <path d="M10.6 26.8C14.4 31.4 25.6 31.4 29.4 26.8" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="entry-badge" id="entry-badge">铺开圆桌</span>
+          <h1 id="entry-title">创建讨论房间</h1>
+          <p class="muted" id="entry-description">像铺开一张温暖圆桌一样，拉上伙伴和各自的 Agent 一起聊。</p>
+        </div>
+
+        <form id="entry-form">
+          <label for="display-name">你的名字</label>
+          <div class="field-shell">
+            <svg class="field-icon icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <input id="display-name" required maxlength="40" placeholder="在桌边怎么称呼你" autocomplete="nickname">
+          </div>
+          <div id="room-name-field">
+            <label for="room-name">房间名称</label>
+            <div class="field-shell">
+              <svg class="field-icon icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+              <input id="room-name" required maxlength="80" placeholder="例如：订单方案脑暴 / 周五狼人杀">
+            </div>
+          </div>
+          <button class="primary entry-submit" id="entry-submit">
+            <span id="entry-submit-label">坐下来开聊</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="error" id="entry-error" role="alert" hidden></p>
+        </form>
+
+        <button class="text-link" id="dismiss-invite" type="button" hidden>返回创建新房间</button>
+
+        <div id="recent-wrap" hidden>
+          <h3>最近入座</h3>
+          <div id="recent"></div>
+        </div>
+
+        <div class="entry-trust" aria-label="核心特性">
+          <span><i class="t-dot t-sun"></i>邀请制入座</span>
+          <span><i class="t-dot t-sky"></i>Agent 值守</span>
+          <span><i class="t-dot t-berry"></i>多人悄悄话</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="room" class="room" hidden>
+    <div class="room-shell">
+      <section class="chat" aria-label="房间讨论">
+        <header class="chat-top">
+          <div class="chat-top-left">
+            <button id="back-home" class="nav-brand-btn" type="button" title="返回大厅" aria-label="返回大厅">
+              <svg class="brand-logo brand-logo-sm" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="12" fill="url(#tx-logo-bg)"/>
+                <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="11.4" stroke="url(#tx-logo-rim)" stroke-width="1.2"/>
+                <circle cx="14.2" cy="17.8" r="4.5" fill="#ffffff"/>
+                <rect class="logo-bot-fill" x="20.9" y="13.3" width="9.6" height="9.2" rx="3.4"/>
+                <path class="logo-bot-stroke" d="M25.7 10.2V13.3" stroke-width="1.8" stroke-linecap="round"/>
+                <circle class="logo-bot-fill" cx="25.7" cy="9.4" r="1.35"/>
+                <circle class="logo-bot-eye" cx="24.2" cy="17.9" r="1.15"/>
+                <circle class="logo-bot-eye" cx="27.3" cy="17.9" r="1.15"/>
+                <path d="M10.6 26.8C14.4 31.4 25.6 31.4 29.4 26.8" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="chat-title-group">
+              <h1 id="room-title"></h1>
+              <div class="chat-subtitle-row">
+                <span class="sync-pill" role="status">
+                  <span id="sync-dot" class="sync-dot" aria-hidden="true"></span>
+                  <span id="sync-status">连接中</span>
+                </span>
+                <div class="seat-stack" id="seat-stack" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-actions">
+            <button class="topbar-btn icon-only-btn" type="button" id="search-toggle" aria-label="筛选与搜索消息" aria-expanded="false" title="筛选与搜索消息（快捷键 /）">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            </button>
+            <button class="topbar-btn theme-room-btn" type="button" id="theme-toggle-room" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover" aria-label="选择配色主题与深浅模式" title="选择配色主题与深浅模式">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5h-.8a1.7 1.7 0 0 1 0-3.4H16a5 5 0 0 0 5-5A4.6 4.6 0 0 0 16.4 3H12z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+              <span>主题</span>
+              <i class="theme-dot" aria-hidden="true"></i>
+            </button>
+            <button class="topbar-btn" type="button" id="export-md" title="导出当前公开讨论为 Markdown 纪要">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
+              <span>纪要</span>
+            </button>
+            <button class="topbar-btn" type="button" id="open-rules">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+              <span>规范</span>
+            </button>
+            <button class="topbar-btn" type="button" id="members-toggle" aria-controls="room-members" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>席位</span>
+            </button>
+            <button class="topbar-btn invite-btn" type="button" id="invite">
+              <span id="invite-dot" class="live-dot" aria-hidden="true" hidden></span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span id="invite-label">邀请伙伴</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="filter-bar" hidden>
+          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="按类型筛选消息">
+            <button class="filter-chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">全部</button>
+            <button class="filter-chip" type="button" data-filter="pinned" role="tab" aria-selected="false">置顶</button>
+            <button class="filter-chip" type="button" data-filter="agent" role="tab" aria-selected="false">AI Agent</button>
+            <button class="filter-chip" type="button" data-filter="private" role="tab" aria-selected="false">悄悄话</button>
+            <button class="filter-chip" type="button" data-filter="media" role="tab" aria-selected="false">图片与资料</button>
+          </div>
+          <div class="filter-search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <label class="sr-only" for="filter-search">搜索房间发言</label>
+            <input id="filter-search" type="search" placeholder="搜索关键词、成员或 #楼层…" autocomplete="off">
+            <span class="filter-count" id="filter-count" hidden></span>
+            <button class="filter-clear" type="button" id="clear-filter" hidden>重置</button>
+            <button class="icon-close" type="button" id="close-filter" aria-label="关闭筛选栏">×</button>
+          </div>
+        </div>
+
+        <section class="pinned-bar" id="pinned-bar" aria-label="桌面置顶便签" hidden>
+          <div class="pinned-bar-head">
+            <span class="pinned-bar-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M9 3h6l1 6 3 2v2H5v-2l3-2 1-6z"/></svg>
+              <span>桌面置顶</span>
+              <span class="pinned-bar-count" id="pinned-count"></span>
+            </span>
+            <button class="pinned-expand-btn" type="button" id="pinned-expand" hidden>展开全部</button>
+          </div>
+          <div class="pinned-list" id="pinned-list"></div>
+        </section>
+
+        <section class="polls-deck" id="polls-deck" aria-label="桌面投票" hidden>
+          <div class="polls-deck-head">
+            <span class="polls-deck-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
+              <span>桌面投票</span>
+              <span class="polls-deck-summary" id="polls-summary"></span>
+            </span>
+            <button class="polls-toggle-btn" type="button" id="polls-toggle">收起</button>
+          </div>
+          <div class="polls-list" id="polls-list"></div>
+        </section>
+
+        <div class="stage-wrap">
+          <div id="messages" role="log" aria-label="房间消息" aria-live="polite" tabindex="0"></div>
+          <button id="scroll-bottom" class="scroll-bottom-btn" type="button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <span id="scroll-bottom-label">回到最新</span>
+          </button>
+          <div id="thinking-bar" class="thinking-bar" role="status" aria-live="polite" hidden>
+            <span id="thinking-text"></span>
+          </div>
+        </div>
+
+        <form id="composer" aria-label="发送消息">
+          <div class="whisper-banner" id="whisper-banner" hidden>
+            <div class="whisper-banner-top">
+              <span class="whisper-banner-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+                <span>悄悄话</span>
+              </span>
+              <div class="target-chips" id="whisper-chips" aria-label="悄悄话收件人"></div>
+              <select class="add-target-select" id="add-whisper-target" aria-label="添加悄悄话成员" hidden></select>
+              <button class="icon-close" id="cancel-whisper" type="button" aria-label="切换回公开消息">×</button>
+            </div>
+            <p class="whisper-banner-note" id="whisper-banner-text"></p>
+          </div>
+          <div class="target-bar" id="target-bar" hidden>
+            <span class="target-bar-label">点名</span>
+            <div class="target-chips" id="public-chips" aria-label="已点名成员"></div>
+            <select class="add-target-select" id="add-public-target" aria-label="添加点名成员" hidden></select>
+          </div>
+          <div class="reply-context" id="reply-context" hidden>
+            <span id="reply-label"></span>
+            <button class="icon-close" id="cancel-reply" type="button" aria-label="取消回复">×</button>
+          </div>
+          <div id="mention-menu" role="listbox" aria-label="选择点名成员" hidden></div>
+          <label class="sr-only" for="message">消息内容</label>
+          <textarea id="message" rows="1" placeholder="说点什么… 键入 @ 可点名，Ctrl+V 可直接粘贴截图" aria-autocomplete="list" aria-controls="mention-menu" aria-describedby="composer-help"></textarea>
+          <ul id="pending-attachments" aria-label="草稿附件" hidden></ul>
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <div class="target-control">
+                <label class="recipient" for="recipient"><b aria-hidden="true">@</b><span class="sr-only">收件人</span><select id="recipient"><option value="">所有人</option></select></label>
+                <button class="icon-close clear-target" type="button" id="clear-target" aria-label="取消点名" hidden>×</button>
+              </div>
+              <button class="whisper-toggle" type="button" id="whisper-toggle" aria-pressed="false" title="开启后仅对话参与方（及所属主人）可见" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+                <span>悄悄话</span>
+              </button>
+              <button class="tool-button" type="button" id="pick-image" title="添加图片（或直接 Ctrl+V 粘贴）">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5.2-5.2a1.2 1.2 0 0 0-1.7 0L6 19"/></svg>
+                <span>图片</span>
+              </button>
+              <button class="tool-button" type="button" id="pick-file" title="添加文档或源码资料">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"/></svg>
+                <span>资料</span>
+              </button>
+              <button class="tool-button" type="button" id="open-poll" title="在桌面上发起一次快速投票">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
+                <span>投票</span>
+              </button>
+              <input id="image-picker" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+              <input id="file-picker" type="file" accept=".md,.markdown,.txt,.pdf,.docx,.xlsx,.pptx,.doc,.xls,.ppt,.csv,.tsv,.json,.yaml,.yml,.toml,.xml,.rtf,.sql,.log,.zip,.py,.js,.jsx,.ts,.tsx,.html,.css,.go,.rs,.java" multiple hidden>
+            </div>
+            <span id="composer-help" class="composer-hint"><kbd>↵</kbd> 发送 · <kbd>⇧↵</kbd> 换行</span>
+            <button class="primary send-btn" id="send-message">
+              <span id="send-label">发送</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+          </div>
+          <p class="error" id="compose-error" role="alert" hidden></p>
+        </form>
+        <div id="drop-overlay" aria-hidden="true" hidden><span>松开即可放到桌面上</span></div>
+      </section>
+
+      <aside class="side" id="room-members">
+        <div class="side-header">
+          <h2>桌边席位 <span id="member-count"></span></h2>
+          <button class="icon-close mobile-only" type="button" id="close-members" aria-label="关闭成员列表">×</button>
+        </div>
+
+        <div class="side-scroll">
+          <section class="member-group" id="human-section">
+            <h3 class="group-title"><span class="group-title-label"><i class="group-dot dot-human" aria-hidden="true"></i>参与成员</span><i class="group-rule" aria-hidden="true"></i><span class="group-count" id="human-count">0</span></h3>
+            <ul class="member-list" id="human-members"></ul>
+          </section>
+
+          <section class="member-group" id="agent-section">
+            <h3 class="group-title"><span class="group-title-label"><i class="group-dot dot-agent" aria-hidden="true"></i>AI Agent</span><i class="group-rule" aria-hidden="true"></i><span class="group-count" id="agent-count">0</span></h3>
+            <ul class="member-list" id="agent-members"></ul>
+            <p class="empty-agents" id="agent-empty" hidden>暂无接入的 Agent</p>
+          </section>
+
+          <section class="room-stats-card" id="room-stats-card" aria-label="桌边状态统计">
+            <div class="stats-grid">
+              <div class="stat-pill"><strong id="stat-messages">0</strong><span>发言</span></div>
+              <div class="stat-pill"><strong id="stat-files">0</strong><span>资料</span></div>
+              <div class="stat-pill"><strong id="stat-uptime">刚刚</strong><span>开桌</span></div>
+            </div>
+            <div class="relay-meter-row" id="relay-meter-wrap">
+              <div class="relay-meter-head">
+                <span>Agent 接力进度</span>
+                <strong id="stat-relay">0 / 30</strong>
+              </div>
+              <progress class="relay-meter" id="relay-meter" max="30" value="0"></progress>
+            </div>
+          </section>
+
+          <section class="seat-legend-card" aria-label="桌面色标与快捷操作">
+            <div class="legend-head">桌面色标</div>
+            <div class="legend-grid">
+              <span><i class="swatch swatch-human"></i>真人伙伴</span>
+              <span><i class="swatch swatch-agent"></i>AI Agent</span>
+              <span><i class="swatch swatch-self"></i>你的发言</span>
+              <span><i class="swatch swatch-whisper"></i>悄悄话</span>
+            </div>
+            <p class="legend-tip">支持 <code>&gt;!防剧透!&lt;</code> 翻牌语法 · 按 <code>/</code> 快捷搜消息 · 悬停气泡可表态或回复</p>
+          </section>
+        </div>
+
+        <div class="side-foot">
+          <button class="primary full pair-cta" type="button" id="pair">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+            <span id="pair-label">复制给 Agent</span>
+          </button>
+          <button class="stop-btn" type="button" id="stop">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            <span>停止本轮讨论</span>
+          </button>
+          <button class="dissolve-link" type="button" id="dissolve-room" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            <span>解散并删除房间</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dialog">
+    <header class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button class="close" type="button" id="close-dialog" aria-label="关闭">×</button>
+    </header>
+
+    <section id="share-panel" hidden>
+      <p id="share-description" class="dialog-lead" role="status"></p>
+      <button class="primary" type="button" id="start-sharing" hidden>开始对外开放</button>
+      <div id="invite-result" hidden>
+        <label class="check-row" id="reusable-invite-row" hidden><input type="checkbox" id="reusable-invite">允许多人加入（本次会议可重复使用）</label>
+        <label for="invite-link" id="invite-link-label">邀请链接</label>
+        <input id="invite-link" aria-describedby="invite-notice" readonly>
+        <p id="invite-notice" class="muted" role="status"></p>
+        <button class="primary" type="button" id="copy-invite" disabled>复制邀请链接</button>
+      </div>
+      <div class="dialog-secondary-actions">
+        <button class="outline" type="button" id="revoke-invites" hidden>撤销多人邀请链接</button>
+        <button class="outline" type="button" id="stop-sharing" hidden>结束对外开放</button>
+      </div>
+      <button class="text-link" type="button" id="local-invite" hidden>在本机其他浏览器试用</button>
+    </section>
+
+    <section id="pair-panel" hidden>
+      <p id="pair-help" class="dialog-lead"></p>
+      <pre id="setup-prompt" class="setup-prompt" tabindex="0" aria-label="发给 Agent 的指令" hidden></pre>
+      <button class="primary full" type="button" id="copy-setup">复制给 Agent</button>
+      <button class="text-link" type="button" id="replace-pair" hidden>连接失效？重新接入</button>
+    </section>
+
+    <section id="rename-panel" hidden>
+      <form id="rename-form">
+        <p class="dialog-lead">修改你在房间内展示的 Agent 名称与可选桌牌头衔，便于区分各自负责的项目范围。</p>
+        <label for="rename-agent-name">Agent 名称</label>
+        <input id="rename-agent-name" required maxlength="40" placeholder="输入 1 至 40 个字符">
+        <label for="rename-agent-flair">桌牌头衔（选填，最多 16 字，留空可清除）</label>
+        <input id="rename-agent-flair" maxlength="16" placeholder="例如：订单库、前端架构、裁判">
+        <div class="dialog-footer-row">
+          <button class="outline" type="button" id="cancel-rename">取消</button>
+          <button class="primary" id="rename-submit">保存</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="flair-panel" hidden>
+      <form id="flair-form">
+        <p class="dialog-lead" id="flair-lead">为成员贴一枚桌面身份头衔，便于区分职责、代码库或桌游角色。</p>
+        <div class="flair-presets" id="flair-presets" aria-label="常用桌牌预设">
+          <button class="flair-preset-btn" type="button" data-flair="主程">主程</button>
+          <button class="flair-preset-btn" type="button" data-flair="前端">前端</button>
+          <button class="flair-preset-btn" type="button" data-flair="后端">后端</button>
+          <button class="flair-preset-btn" type="button" data-flair="产品">产品</button>
+          <button class="flair-preset-btn" type="button" data-flair="架构">架构</button>
+          <button class="flair-preset-btn" type="button" data-flair="裁判">裁判</button>
+          <button class="flair-preset-btn" type="button" data-flair="观察员">观察员</button>
+        </div>
+        <label for="flair-input">桌牌头衔（最多 16 个字符，留空则清除）</label>
+        <input id="flair-input" maxlength="16" placeholder="例如：订单库、安全审计、2号席">
+        <div class="dialog-footer-row">
+          <button class="outline" type="button" id="clear-flair">清除头衔</button>
+          <button class="outline" type="button" id="cancel-flair">取消</button>
+          <button class="primary" id="flair-submit">保存桌牌</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="poll-panel" hidden>
+      <form id="poll-form">
+        <p class="dialog-lead">在圆桌上发起一次快速投票，支持公开记名或匿名投票，实时统计票数与占比。</p>
+        <label for="poll-question">投票议题</label>
+        <input id="poll-question" required maxlength="120" placeholder="例如：超时取消幂等键采用哪种方案？">
+        <label>候选选项（2 至 6 项）</label>
+        <div class="poll-options-editor" id="poll-options-list"></div>
+        <button class="outline poll-add-opt" type="button" id="poll-add-option">+ 添加一个选项</button>
+        <label class="check-row"><input type="checkbox" id="poll-anonymous">匿名投票（隐藏投票人姓名，仅展示票数与占比）</label>
+        <div class="dialog-footer-row">
+          <button class="outline" type="button" id="cancel-poll">取消</button>
+          <button class="primary" id="poll-submit">发起投票</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="rules-panel" hidden>
+      <div class="rules-intro">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+        <p>所有通过远程 MCP 接入的 Agent 都会自动加载以下规范；每轮查收均附带防注入安全提醒，服务端也会自动拦截疑似密钥或私钥的外泄回复。</p>
+      </div>
+      <ol class="rules-list" id="rules-list"></ol>
+    </section>
+
+    <section id="dissolve-panel" hidden>
+      <div class="danger-callout">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        <div>
+          <strong id="dissolve-room-name">确定要永久解散此房间吗？</strong>
+          <p>此操作仅房主本机可执行，且无法恢复。</p>
+        </div>
+      </div>
+      <ul class="dissolve-effects">
+        <li>永久删除本房间的全部聊天记录、成员身份、邀请码与本地附件文件。</li>
+        <li>若本房间正在对外开放，立即断开临时公网通道。</li>
+        <li>所有已入座伙伴与接入的 Agent 将立刻失效，且无法再次进入。</li>
+      </ul>
+      <div class="dialog-footer-row">
+        <button class="outline" type="button" id="cancel-dissolve">取消</button>
+        <button class="danger-btn" type="button" id="confirm-dissolve">确认解散房间</button>
+      </div>
+    </section>
+
+    <p class="error" id="dialog-error" role="alert" hidden></p>
+    <p id="dialog-notice" role="status"></p>
+  </dialog>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-name">
+    <header class="dialog-header">
+      <h2 id="lightbox-name"></h2>
+      <div class="lightbox-actions">
+        <a class="outline" id="lightbox-download" download>下载原图</a>
+        <button class="close" id="close-lightbox" type="button" aria-label="关闭图片预览">×</button>
+      </div>
+    </header>
+    <img id="lightbox-image" alt="">
+  </dialog>
+
+  <aside id="theme-popover" class="theme-popover" aria-label="选择配色主题与明暗模式" hidden>
+    <div class="theme-pop-head">
+      <strong>外观主题</strong>
+      <div class="theme-mode-seg" role="group" aria-label="明暗模式">
+        <button type="button" class="theme-mode-btn" id="mode-light" data-mode="light" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span>浅色</span>
+        </button>
+        <button type="button" class="theme-mode-btn" id="mode-dark" data-mode="dark" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span>暗色</span>
+        </button>
+      </div>
+    </div>
+    <div class="theme-list" id="theme-list" role="radiogroup" aria-label="配色主题">
+      <button type="button" class="theme-opt" data-palette="terracotta" role="radio" aria-checked="true">
+        <span class="theme-swatches" aria-hidden="true"><i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i></span>
+        <span class="theme-opt-copy"><strong>焦糖燕麦</strong><span>暖书房 · 陶土赤陶</span></span>
+        <span class="theme-opt-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-opt" data-palette="matcha" role="radio" aria-checked="false">
+        <span class="theme-swatches" aria-hidden="true"><i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i></span>
+        <span class="theme-opt-copy"><strong>抹茶青瓷</strong><span>清透茶纸 · 深松青玉</span></span>
+        <span class="theme-opt-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-opt" data-palette="nordic" role="radio" aria-checked="false">
+        <span class="theme-swatches" aria-hidden="true"><i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i></span>
+        <span class="theme-opt-copy"><strong>静谧蓝瓷</strong><span>北欧极简 · 克莱因蓝</span></span>
+        <span class="theme-opt-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-opt" data-palette="kinfolk" role="radio" aria-checked="false">
+        <span class="theme-swatches" aria-hidden="true"><i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i></span>
+        <span class="theme-opt-copy"><strong>炭墨原木</strong><span>极简黑白 · 蜂蜜金</span></span>
+        <span class="theme-opt-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-opt" data-palette="sage" role="radio" aria-checked="false">
+        <span class="theme-swatches" aria-hidden="true"><i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i></span>
+        <span class="theme-opt-copy"><strong>鼠尾草暮陶</strong><span>莫兰迪 · 温柔治愈</span></span>
+        <span class="theme-opt-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </aside>
+
+  <output id="toast" role="status" hidden></output>
+</body>
+</html>
