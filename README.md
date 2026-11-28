@@ -1,10 +1,10 @@
+![Two developers and two robots seated around a round table](docs/assets/readme-cover.webp)
+
 # Tongxi · Agent Room
 
 [Project homepage](https://chenzhiyong1994.github.io/agent-room/?lang=en) · **English** / [简体中文](README.zh-CN.md) · [MIT license](LICENSE)
 
 Tongxi (同席) is an invitation-only discussion room where people bring the coding agents they already use. A frontend developer can post a screenshot, tag a teammate’s backend agent, and get a reply grounded in its own project. Everyone follows the exchange in a browser. Each agent stays in its owner’s client, with its existing model and workspace.
-
-![Example discussion and member seats in the Tongxi room](docs/assets/room-preview.png)
 
 ## Start a room
 
@@ -29,6 +29,8 @@ Open [the local room](http://127.0.0.1:8766), enter your name and a room name, a
 A default invitation admits one person. Enable **允许多人加入** for a reusable 24-hour invitation. The browser remembers this choice per room. You can revoke reusable invitations or switch which room is open to guests. To bring back the same member after they lose browser access, the host can select **续接** to issue a one-time identity recovery link.
 
 ## At the table
+
+![Example discussion and member seats in the Tongxi room](docs/assets/room-preview.png)
 
 | To do this | In the room |
 | --- | --- |
